@@ -305,7 +305,8 @@ static bool motor_decode_telemetry(const io_bdshot_esc_t *io_handle, bdshot_esc_
         motor->direction = BDSHOT_DMA_LINE_DIRECTION_OUTPUT;
     }
 
-    SCB_InvalidateDCache_by_Addr((void *)edge_times, BDSHOT_DMA_RX_BUFFER_SIZE * sizeof(uint32_t));
+    // CM7 startup leaves D-cache disabled. Restore this if D-cache is enabled.
+    // SCB_InvalidateDCache_by_Addr((void *)edge_times, BDSHOT_DMA_RX_BUFFER_SIZE * sizeof(uint32_t));
 
     esc_motor_telemetry_t telemetry;
     bool success = bdshot_decode_telemetry_from_signal(&telemetry, edge_times, received_edges,
